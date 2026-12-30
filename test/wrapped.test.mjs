@@ -117,3 +117,8 @@ test('collect: pages through history and stops at the budget', async () => {
   const cut = await collect(fake(4), { year: 2026, thumbnails: 0 });
   assert.equal(cut.unfinished, 1);
 });
+
+test('a wrong key gets a clear message', async () => {
+  const api = { get: async () => JSON.parse('') };
+  await assert.rejects(collect(api, { year: 2026 }), /did not recognise/);
+});

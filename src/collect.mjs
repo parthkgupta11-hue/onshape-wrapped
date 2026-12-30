@@ -18,8 +18,9 @@ async function listDocuments(api, filter, since) {
 
 export async function collect(api, { year, log = () => {}, thumbnails = 9 }) {
   const from = new Date(year, 0, 1), to = new Date(year + 1, 0, 1);
-  const me = await api.get('/users/sessioninfo');
-  if (!me?.id) throw new Error('Onshape did not recognise that API key.');
+  // With a wrong key Onshape sends back an empty answer here instead of an error.
+  const me = await api.get('/users/sessioninfo').catch(e => { if (e instanceof SyntaxError) return null; throw e; });
+  if (!me?.id) throw new Error('Onshape did not recognise that API key. Check both halves and try again.');
 
   const created = await listDocuments(api, 1, from);
   const shared = await listDocuments(api, 2, from);

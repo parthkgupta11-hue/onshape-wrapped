@@ -22,7 +22,7 @@ const HELP = `Onshape Wrapped: your year in CAD, as a page you can tap through.
   --help            Show this help
 
 Set ONSHAPE_ACCESS_KEY and ONSHAPE_SECRET_KEY, or type them in when asked.
-Make a read-only key at https://cad.onshape.com/appstore/dev-portal`;
+Make a key in Onshape under My account > Developer. It only needs read access.`;
 
 const { values: opt } = parseArgs({ options: {
   year: { type: 'string' }, out: { type: 'string' }, budget: { type: 'string', default: '400' },
