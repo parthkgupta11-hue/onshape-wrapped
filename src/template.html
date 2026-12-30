@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Onshape Wrapped</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 7v14l-12 7-12-7V9z' fill='%232F6BFF'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FFC21A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181F;--paper:#EDF2F7;--blue:#2F6BFF;--red:#FF5A3C;--green:#12B886;--yellow:#FFC21A;--navy:#12326B;--sky:#7BC4F0;--steel:#C9D5DF;
+  --sans:Archivo,"Arial Black",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0a0d12;color:var(--ink);font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+body{display:grid;place-items:center}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+#glow{position:fixed;inset:-12%;filter:blur(90px);opacity:.5;transition:background .8s}
+#stage{position:relative;height:min(calc(100dvh - 28px),940px);aspect-ratio:9/16;max-width:100vw;container-type:size;border-radius:22px;overflow:clip;box-shadow:0 30px 110px #0009;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@media (max-width:640px),(max-height:520px){#stage{width:100vw;height:100dvh;aspect-ratio:auto;border-radius:0}}
+#bars{position:absolute;z-index:5;top:2.6cqw;left:3cqw;right:3cqw;display:flex;gap:.9cqw}
+#bars span{flex:1;height:max(3px,.8cqw);border-radius:9px;background:#8885;overflow:hidden}
+#bars i{display:block;height:100%;width:0;background:currentColor}
+#top{position:absolute;z-index:5;top:5.2cqw;left:5cqw;right:4cqw;display:flex;align-items:center;justify-content:space-between;font:700 2.7cqw/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+#top div{display:flex;gap:2cqw}
+#top button{width:8cqw;height:8cqw;border-radius:50%;background:#8883;display:grid;place-items:center}
+#top svg{width:4.2cqw;fill:currentColor}
+.arrow{position:fixed;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;background:#fff2;color:#fff;font-size:26px}
+.arrow:hover{background:#fff4}
+@media (max-width:900px){.arrow{display:none}}
+
+section{position:absolute;inset:0;padding:17cqw 8cqw 9cqw;overflow:clip;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+section.on{opacity:1;visibility:visible}
+section.blueprint{background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:5cqw 5cqw}
+.deco{position:absolute;pointer-events:none;animation:float var(--t,15s) ease-in-out infinite}
+.deco svg{display:block;width:100%;overflow:visible}
+.deco.turn{animation:turn var(--t,40s) linear infinite}
+.in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+.mid{justify-content:center}
+@keyframes float{50%{transform:translate(3cqw,-4cqw) rotate(14deg)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes up{from{opacity:0;transform:translateY(7cqw)}}
+@keyframes pop{from{opacity:0;transform:scale(.5)}}
+@keyframes side{from{opacity:0;transform:translateX(-24cqw)}}
+.on .u{animation:up .8s cubic-bezier(.2,.9,.2,1) var(--d,0s) both}
+.on .p{animation:pop .6s cubic-bezier(.3,1.5,.4,1) var(--d,0s) both}
+.on .s{animation:side .8s cubic-bezier(.2,.9,.2,1) var(--d,0s) both}
+.held .deco,.held .u,.held .p,.held .s{animation-play-state:paused!important}
+
+.k{font:700 3.1cqw/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.h1,.h2,.h3{word-spacing:.07em}
+.h1{font-weight:900;font-size:11.6cqw;line-height:.95;letter-spacing:-.035em;font-stretch:88%;text-wrap:balance}
+.h2{font-weight:850;font-size:8.2cqw;line-height:1;letter-spacing:-.03em;font-stretch:90%;text-wrap:balance}
+.h3{font-weight:750;font-size:5.6cqw;line-height:1.12;letter-spacing:-.015em;text-wrap:pretty}
+.big{font-weight:900;line-height:.86;letter-spacing:-.05em;font-stretch:78%;font-variant-numeric:tabular-nums}
+.b{font-weight:550;font-size:4.3cqw;line-height:1.32;text-wrap:pretty}
+.m{font:500 2.8cqw/1.4 var(--mono)}
+.fill{flex:1;min-height:0}
+.g1{margin-top:2cqw}.g2{margin-top:4cqw}.g3{margin-top:7cqw}
+
+.start{align-self:flex-start;display:inline-flex;align-items:center;gap:3cqw;padding:4.2cqw 8cqw;border-radius:99cqw;background:var(--ink);color:#fff;font-weight:800;font-size:5.2cqw}
+.start svg{width:4.6cqw;fill:currentColor}
+#gear{position:absolute;right:-24cqw;bottom:-6cqw;width:112cqw;height:112cqw;cursor:grab;touch-action:none}
+#gear:active{cursor:grabbing}
+.tree{background:#fff;color:var(--ink);border-radius:3cqw;overflow:hidden;font:500 3.7cqw/1 var(--mono);box-shadow:0 3cqw 0 #0005}
+.tree header{background:var(--steel);padding:3.2cqw 4cqw;font-weight:700}
+.tree p{display:flex;align-items:center;gap:3cqw;padding:2.9cqw 4cqw;border-top:1px solid #14181f1c;white-space:nowrap;overflow:hidden}
+.tree p span{overflow:hidden;text-overflow:ellipsis}
+.tree p.new{background:#FFE08A;font-weight:700;padding-block:4cqw}
+.tree svg{width:4.4cqw;flex:none}
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:3.2cqw 4.4cqw}
+.months b{display:block;font:700 2.7cqw/1 var(--mono);margin-bottom:1.2cqw}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.4cqw}
+.cal i{aspect-ratio:1.18;border-radius:.4cqw}
+.pics{display:grid;grid-template-rows:repeat(3,1fr);gap:3cqw;flex:1;min-height:0}
+.pic{position:relative;border-radius:4cqw;background:var(--sky);color:var(--ink);overflow:hidden;min-height:0;transition:opacity .3s,background .3s}
+.pic img{width:100%;height:100%;object-fit:contain;padding:2cqw 2cqw 8cqw;display:block}
+.pic span{position:absolute;left:0;right:0;bottom:0;padding:2cqw 3.6cqw;display:flex;justify-content:space-between;gap:3cqw;font-weight:800;font-size:3.9cqw;text-align:left}
+.pic span b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pic span em{font:700 3.2cqw/1.4 var(--mono);flex:none}
+.pic.yes{background:var(--yellow)}.pic.no{opacity:.5}
+.pic.text{background:none;border:.6cqw solid currentColor;color:inherit;font-weight:900;font-size:10cqw}
+.pic.text.yes{background:var(--yellow);color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:2.6cqw}
+.row{display:flex;align-items:center;gap:3cqw}
+.row>i{font-style:normal;font-weight:900;font-size:6.4cqw;width:6cqw}
+.row .th{width:15cqw;height:11cqw;border-radius:2cqw;background:var(--sky);display:grid;place-items:center;flex:none;overflow:hidden}
+.row .th img{width:100%;height:100%;object-fit:contain}
+.row div:last-child{min-width:0}
+.row b{display:block;font-weight:800;font-size:4.9cqw;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{display:grid;grid-template-columns:31cqw 1fr 12cqw;align-items:center;gap:2.6cqw;font-weight:750;font-size:3.9cqw}
+.bar span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar i{display:block;height:6cqw;border-radius:1cqw;background:currentColor;width:0;transition:width 1.2s cubic-bezier(.2,.9,.2,1) .7s}
+.bar span:last-child{font:700 3.2cqw/1 var(--mono);text-align:right}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.tile{border-radius:4cqw;padding:4cqw;display:flex;flex-direction:column;gap:1.2cqw;min-height:29cqw}
+.tile b{font-weight:900;font-size:9.6cqw;line-height:.92;letter-spacing:-.04em;font-stretch:85%;font-variant-numeric:tabular-nums}
+.tile>span{font-weight:650;font-size:3.5cqw;line-height:1.22}
+.tile small{font:500 2.6cqw/1.35 var(--mono);margin-top:auto}
+.crew{display:flex;flex-wrap:wrap;gap:2.6cqw}
+.crew svg{width:12cqw}
+.bin{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw;align-content:start}
+.bin div{aspect-ratio:1/1.12;border-radius:3cqw;display:flex;flex-direction:column;padding:1.6cqw;min-width:0}
+.bin img{flex:1;min-height:0;width:100%;object-fit:contain}
+.bin span{font-weight:750;font-size:2.7cqw;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.code{display:flex;gap:2.4cqw}
+.code div{flex:1;border-radius:3cqw;padding:3cqw 1cqw;text-align:center;background:#ffffff24}
+.code b{display:block;font-weight:900;font-size:11cqw;line-height:1}
+.code small{font:700 2.6cqw/1.2 var(--mono)}
+.trait{display:grid;grid-template-columns:27cqw 1fr 10cqw;align-items:center;gap:2.4cqw;font:700 3cqw/1 var(--mono);margin-top:2.6cqw}
+.trait i{display:block;height:2.4cqw;border-radius:9cqw;background:linear-gradient(90deg,var(--yellow) var(--v),#ffffff33 var(--v))}
+.trait span:last-child{text-align:right}
+#card{flex:1;min-height:0;width:100%;object-fit:contain}
+.dots{display:flex;gap:3cqw;justify-content:center;margin:3.4cqw 0}
+.dots button{width:8cqw;height:8cqw;border-radius:50%;border:.6cqw solid #fff6}
+.dots button.on{border-color:#fff;transform:scale(1.15)}
+.acts{display:flex;gap:2.4cqw}
+.acts button{flex:1;padding:3.2cqw 1cqw;border-radius:99cqw;font-weight:800;font-size:3.7cqw;border:.5cqw solid #fff}
+.acts button:first-child{background:#fff;color:var(--ink)}
+.fine{font:500 2.4cqw/1.45 var(--mono);text-align:center;margin-top:3cqw;opacity:.75}
+#hold{position:absolute;inset:0;z-index:6;display:none;place-items:center;pointer-events:none}
+.held #hold{display:grid}
+#hold span{background:#000a;color:#fff;font:700 3cqw/1 var(--mono);padding:3cqw 5cqw;border-radius:99cqw}
+@media (prefers-reduced-motion:reduce){.deco{animation:none!important}.on .u,.on .p,.on .s{animation-duration:.01s!important;animation-delay:0s!important}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<button class="arrow" id="back" style="left:calc(50% - min(100dvh - 28px,940px)*9/32 - 84px)" aria-label="Previous slide">&#8249;</button>
+<button class="arrow" id="next" style="right:calc(50% - min(100dvh - 28px,940px)*9/32 - 84px)" aria-label="Next slide">&#8250;</button>
+<main id="stage">
+  <div id="bars"></div>
+  <div id="top"><span>Onshape Wrapped</span><div>
+    <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <button id="sound" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM15 8a5 5 0 0 1 0 8zM15 3.5v2.2a7 7 0 0 1 0 12.6v2.2a9 9 0 0 0 0-17z"/></svg></button>
+  </div></div>
+  <div id="slides"></div>
+  <div id="hold"><span>Paused</span></div>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const D = JSON.parse(document.getElementById('data').textContent), T = D.totals, Y = D.year, query = new URLSearchParams(location.search);
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const n = v => Math.round(v || 0).toLocaleString('en-US');
+const some = (v, one, many = one + 's') => `${n(v)} ${v === 1 ? one : many}`;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const MONTH = 'January February March April May June July August September October November December'.split(' ');
+const DAY = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+const date = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const nice = k => `${MONTH[date(k).getMonth()]} ${date(k).getDate()}`;
+const span = min => min < 60 ? some(min, 'minute') : `${some(Math.floor(min / 60), 'hour')}${min % 60 ? ' ' + some(min % 60, 'minute') : ''}`;
+const hour = h => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
+const fit = (text, max) => Math.min(max, 140 / Math.max(1, String(text).length));
+const C = { ink: '#14181F', paper: '#EDF2F7', blue: '#2F6BFF', red: '#FF5A3C', green: '#12B886', yellow: '#FFC21A', navy: '#12326B', sky: '#7BC4F0', steel: '#C9D5DF', white: '#FFFFFF' };
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- drawn parts ---------- */
+const ring = (count, f) => Array.from({ length: count }, (_, i) => f(i / count * Math.PI * 2, i));
+const profile = {
+  gear: (teeth = 14) => ring(teeth * 4, (a, i) => { const r = i % 4 < 2 ? 1 : .82; return [r * Math.cos(a), r * Math.sin(a)]; }),
+  disc: (r = 1, x = 0, y = 0, k = 40) => ring(k, a => [x + r * Math.cos(a), y + r * Math.sin(a)]),
+  // A square whose corners are rounded (fillet) or cut (chamfer) by c.
+  block: (c, round) => [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]].flatMap(([sx, sy, q]) => { const s = .8, k = round ? 9 : 1, ox = sx * (s - c), oy = sy * (s - c);
+    return Array.from({ length: k + 1 }, (_, i) => { const a = (q + i / k) * Math.PI / 2; return [ox + c * Math.cos(a), oy + c * Math.sin(a)]; }); }),
+};
+// Draws an extruded profile with holes: just enough 3D for a spinning part.
+function solid(cv, { outline, holes = [], h = .4, color, yaw, pitch }) {
+  const S = cv.width, g = cv.getContext('2d'), cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), R = S * .36;
+  const at = ([x, y], z) => { const X = x * cy - y * sy, Y0 = x * sy + y * cy; return [S / 2 + X * R, S / 2 + (Y0 * cp - z * sp) * R, Y0 * sp + z * cp]; };
+  const top = sp * 0 + cp > 0 ? h / 2 : -h / 2;
+  const tint = k => `rgb(${[1, 3, 5].map(i => Math.min(255, parseInt(color.slice(i, i + 2), 16) * k) | 0)})`;
+  const path = pts => { pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); };
+  const walls = (pts, sign) => pts.map((p, i) => { const q = pts[(i + 1) % pts.length], nx = (q[1] - p[1]) * sign, ny = -(q[0] - p[0]) * sign, l = Math.hypot(nx, ny) || 1;
+    const wx = (nx * cy - ny * sy) / l, wy = (nx * sy + ny * cy) / l;
+    return { see: wy * sp, light: .62 + .3 * Math.max(0, wx * -.5 + wy * .6), z: (at(p, 0)[2] + at(q, 0)[2]) / 2, pts: [at(p, -h / 2), at(q, -h / 2), at(q, h / 2), at(p, h / 2)] }; })
+    .filter(w => w.see > 0).sort((a, b) => a.z - b.z)
+    .forEach(w => { g.beginPath(); path(w.pts); g.fillStyle = g.strokeStyle = tint(w.light); g.lineWidth = 1; g.fill(); g.stroke(); });
+  g.clearRect(0, 0, S, S); g.lineJoin = 'round';
+  walls(outline, 1);
+  g.save(); g.beginPath(); holes.forEach(o => path(o.map(p => at(p, top)))); g.clip(); holes.forEach(o => walls(o, -1)); g.restore();
+  g.beginPath(); path(outline.map(p => at(p, top))); holes.forEach(o => path(o.map(p => at(p, top))));
+  g.fillStyle = tint(1.04); g.fill('evenodd'); g.strokeStyle = C.ink; g.lineWidth = S / 260; g.stroke();
+}
+const hex = r => ring(6, a => `${50 + r * Math.cos(a + .52)},${50 + r * Math.sin(a + .52)}`).join(' ');
+const art = {
+  nut: c => `<svg viewBox="0 0 100 100"><path fill="${c}" fill-rule="evenodd" d="M${hex(50).replace(/ /g, 'L')}ZM74 50a24 24 0 1 0-48 0 24 24 0 1 0 48 0Z"/></svg>`,
+  washer: c => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="22"/></svg>`,
+  gear: c => `<svg viewBox="0 0 100 100"><path fill="${c}" fill-rule="evenodd" d="M${profile.gear(12).map(([x, y]) => `${(50 + x * 50).toFixed(1)} ${(50 + y * 50).toFixed(1)}`).join('L')}ZM68 50a18 18 0 1 0-36 0 18 18 0 1 0 36 0Z"/></svg>`,
+  cube: c => `<svg viewBox="0 0 100 100"><path fill="${c}" d="M50 2 92 26 50 50 8 26Z"/><path fill="${c}" opacity=".75" d="M8 30 48 53V98L8 75Z"/><path fill="${c}" opacity=".5" d="M92 30 52 53V98L92 75Z"/></svg>`,
+  axes: () => `<svg viewBox="0 0 100 100" fill="none" stroke-width="5" stroke-linecap="round"><path stroke="${C.red}" d="M50 58 92 82M92 82l-12-1M92 82l-6-10"/><path stroke="${C.green}" d="M50 58 8 82M8 82l12-1M8 82l6-10"/><path stroke="${C.blue}" d="M50 58V8M50 8l-7 10M50 8l7 10"/></svg>`,
+  dim: c => `<svg viewBox="0 0 200 40" fill="none" stroke="${c}" stroke-width="3"><path d="M4 4v32M196 4v32M6 20h188M18 13 6 20l12 7M182 13l12 7-12 7"/></svg>`,
+};
+const deco = (kind, x, y, w, c, o = 1, t = 15) => `<div class="deco ${kind === 'gear' ? 'turn' : ''}" style="left:${x}cqw;top:${y}cqh;width:${w}cqw;opacity:${o};--t:${kind === 'gear' ? t * 3 : t}s">${art[kind](c)}</div>`;
+const pic = (d, alt = '') => d.image ? `<img src="${esc(d.image)}" alt="${esc(alt)}" draggable="false">` : `<div style="width:60%;margin:auto">${art.cube(C.navy)}</div>`;
+
+/* ---------- music, made live ---------- */
+const Music = (() => {
+  let ac, out, room, step = 0, when = 0, level = 0, muted = query.has('mute');
+  const beat = 60 / 104 / 4, hz = m => 440 * 2 ** ((m - 69) / 12);
+  const chords = [[57, 60, 64, 71], [53, 57, 60, 67], [48, 55, 64, 71], [55, 59, 62, 69]], riff = [0, 2, 1, 3, 2, 0, 3, 1];
+  const shape = (t, peak, len, attack = .004) => { const g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + attack + len); return g; };
+  const tone = (t, f, type, peak, len, { wet = false, cut = 0, to = 0, attack } = {}) => { const o = ac.createOscillator(), g = shape(t, peak, len, attack); o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + .12);
+    if (cut) { const lp = ac.createBiquadFilter(); lp.frequency.value = cut; o.connect(lp).connect(g); } else o.connect(g); g.connect(out); if (wet) g.connect(room); o.start(t); o.stop(t + len + .2); };
+  let hiss; const tick = (t, peak, len, f) => { const s = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = shape(t, peak, len, .001); s.buffer = hiss; hp.type = 'highpass'; hp.frequency.value = f; s.connect(hp).connect(g).connect(out); s.start(t); s.stop(t + len + .05); };
+  const clink = (t, m, peak = .05) => [1, 2.76, 5.4].forEach((k, i) => tone(t, hz(m) * k, 'sine', peak / (i + 1), .9 / (i + 1), { wet: true }));
+  function play(s, t) {
+    if (!level) return; const c = chords[(s >> 4) % 4], i = s % 16;
+    if (i === 0) c.forEach(m => tone(t, hz(m), 'triangle', .035, 16 * beat, { cut: 900, attack: .5, wet: true }));
+    if (i % 2 === 0) tone(t, hz(c[riff[i / 2]] + 12), 'square', level > 2 ? .03 : .018, .16, { cut: 2200, wet: true });
+    if (level > 1 && [0, 6, 10].includes(i)) tone(t, hz(c[0] - 24), 'sawtooth', .13, .24, { cut: 420 });
+    if (level > 1 && i % 8 === 0) tone(t, 140, 'sine', .55, .28, { to: 42 });
+    if (level > 2 && i % 8 === 4) { tick(t, .16, .1, 1800); clink(t, 84, .025); }
+    if (level > 1 && i % 4 === 2) tick(t, .05, .04, 7000);
+  }
+  function init() {
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    ac = new A(); out = ac.createGain(); out.gain.value = muted ? 0 : .6; const squash = ac.createDynamicsCompressor(); out.connect(squash).connect(ac.destination);
+    hiss = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); hiss.getChannelData(0).forEach((_, i, a) => a[i] = Math.random() * 2 - 1);
+    room = ac.createConvolver(); const tail = ac.createBuffer(2, ac.sampleRate * 2, ac.sampleRate); [0, 1].forEach(c => { const a = tail.getChannelData(c); for (let i = 0; i < a.length; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / a.length) ** 3; }); room.buffer = tail; const wet = ac.createGain(); wet.gain.value = .25; room.connect(wet).connect(out);
+    when = ac.currentTime + .1; setInterval(() => { while (ac.state === 'running' && when < ac.currentTime + .15) { if (when > ac.currentTime - .1) play(step, when); step++; when += beat; } }, 30);
+  }
+  return {
+    start() { if (!ac) init(); ac?.resume(); }, hush(q) { if (ac) q ? ac.suspend() : ac.resume(); }, level(v) { level = v; },
+    toggle() { muted = !muted; if (ac) out.gain.setTargetAtTime(muted ? 0 : .6, ac.currentTime, .05); return muted; }, get muted() { return muted; },
+    hit() { if (ac) { const t = ac.currentTime + .02; tone(t, 150, 'sine', .8, .7, { to: 36 }); [72, 76, 79, 83].forEach((m, i) => clink(t + i * .06, m)); } },
+    good() { if (ac) [76, 79, 83, 88].forEach((m, i) => clink(ac.currentTime + .02 + i * .08, m)); },
+  };
+})();
+
+/* ---------- slides ---------- */
+const S = [], add = (id, bg, fg, time, level, html, more = {}) => S.push({ id, bg, fg, time, level, html, ...more });
+const count = (v, style = '') => `<span data-n="${v}" style="${style}">${n(v)}</span>`;
+const bars = (list, start = .8) => { const max = Math.max(...list.map(f => f.count)); return `<div class="list">${list.map((f, i) => `<div class="bar u" style="--d:${start + i * .1}s"><span>${esc(f.name)}</span><i data-w="${Math.max(2, f.count / max * 100)}"></i><span>${n(f.count)}</span></div>`).join('')}</div>`; };
+const best = D.docs[0], R = D.receipts;
+
+add('cover', C.paper, C.ink, 0, 0, `
+  <canvas id="gear" width="900" height="900" aria-label="A spinning gear. Drag to turn it."></canvas>
+  <div class="in" style="pointer-events:none">
+    <div class="k u" style="--d:.1s">${D.name ? esc(D.name) + ', this is' : 'This is'}</div>
+    <h1 class="h1 u g1" style="--d:.2s;font-size:17.5cqw">Your ${Y}<br>Onshape<br>Wrapped</h1>
+    <p class="b u g2" style="--d:.4s;max-width:72cqw">Every sketch, every extrude and every undo, rolled into one story.</p>
+    <button class="start u g3" id="go" style="--d:.6s;pointer-events:auto"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg>Start</button>
+    <div class="fill"></div>
+    <p class="m u" style="--d:.8s;max-width:44cqw">Sound on. Drag the gear.</p>
+  </div>`, { enter(el) {
+    const cv = $('#gear', el), part = { outline: profile.gear(), holes: [profile.disc(.24), ...ring(5, a => profile.disc(.13, .52 * Math.cos(a), .52 * Math.sin(a), 24))], h: .42, color: C.yellow };
+    let yaw = .4, pitch = .95, grab = null;
+    cv.onpointerdown = e => { grab = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); };
+    cv.onpointermove = e => { if (!grab) return; yaw -= (e.clientX - grab[0]) * .01; pitch = Math.max(.15, Math.min(1.4, pitch + (e.clientY - grab[1]) * .008)); grab = [e.clientX, e.clientY]; };
+    cv.onpointerup = cv.onpointercancel = () => grab = null;
+    return () => { if (!grab && !calm) yaw += .006; solid(cv, { ...part, yaw, pitch }); };
+  } });
+
+add('intro', C.blue, C.white, 5500, 1, `${deco('cube', 56, 4, 58, '#6E98FF', 1, 18)}${deco('nut', -14, 72, 50, C.yellow)}${deco('dim', 50, 80, 44, C.white, .7, 20)}
+  <div class="in mid"><h2 class="h1 u" style="--d:.1s">${Y} really took shape.</h2><p class="h3 u g3" style="--d:1.2s">You started ${some(T.created, 'new document')} and worked in ${n(T.docs)}.<br>Let's roll back the feature tree.</p></div>`);
+
+if (D.first) add('first', C.ink, C.paper, 7500, 1, `${deco('axes', 58, 70, 44, '', 1, 20)}
+  <div class="in"><div class="k u" style="--d:.1s">Where it started</div>
+  <h2 class="h2 u g1" style="--d:.2s">${nice(D.first.date)}. Your first change of the year.</h2>
+  <div class="tree u g3" style="--d:.6s"><header>${esc(D.first.doc)}</header>${['Origin', 'Top', 'Front', 'Right'].map((x, i) => `<p class="s" style="--d:${.9 + i * .12}s"><svg viewBox="0 0 20 20">${i ? `<path d="M2 6 14 2v12L2 18z" fill="${C.sky}" stroke="${C.navy}"/>` : `<circle cx="10" cy="10" r="4" fill="${C.navy}"/>`}</svg><span>${x}</span></p>`).join('')}
+  <p class="new s" style="--d:1.6s"><svg viewBox="0 0 20 20"><path d="M3 17 5 12 14 3l3 3-9 9z" fill="${C.red}"/></svg><span>${esc([D.first.action, D.first.target].filter(Boolean).join(': '))}</span></p></div>
+  <div class="fill"></div><p class="h3 u" style="--d:2.1s;max-width:56cqw">${n(T.edits - 1)} more followed.</p></div>`);
+
+{
+  const v = Object.values(D.heat).sort((a, b) => a - b), q = p => v[Math.floor(p * (v.length - 1))] || 1, steps = [q(.3), q(.6), q(.85)];
+  const shade = x => !x ? '#14181f17' : x <= steps[0] ? '#8FA9E8' : x <= steps[1] ? '#5B84F5' : x <= steps[2] ? '#1F4FD1' : C.ink;
+  const cal = MONTH.map((name, m) => `<div class="p" style="--d:${.4 + m * .07}s"><b>${name.slice(0, 3)}</b><div class="cal">${'<i></i>'.repeat(new Date(Y, m, 1).getDay())}${Array.from({ length: new Date(Y, m + 1, 0).getDate() }, (_, d) => `<i style="background:${shade(D.heat[`${Y}-${String(m + 1).padStart(2, '0')}-${String(d + 1).padStart(2, '0')}`])}"></i>`).join('')}</div></div>`).join('');
+  add('days', C.yellow, C.ink, 8500, 2, `<div class="in"><div class="k u" style="--d:.1s">Showing up</div><h2 class="h1 u g1" style="--d:.2s">You did CAD on ${n(T.activeDays)} days.</h2><div class="months g3">${cal}</div><div class="fill"></div>
+    ${T.streak > 1 ? `<p class="h3 u" style="--d:1.8s">Longest streak: ${T.streak} days in a row, ending ${nice(D.totals.streakEnd)}.</p>` : ''}</div>`);
+}
+
+{
+  const withPics = D.docs.filter(d => d.image), mix = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const pics = withPics.length >= 3 && best.image;
+  const round = v => { const p = 10 ** Math.max(0, String(Math.round(v)).length - 2); return Math.max(1, Math.round(v / p) * p); };
+  const options = mix(pics ? [best, ...mix(withPics.slice(1, 6)).slice(0, 2)].map(d => ({ ok: d === best, d })) : [T.edits, round(T.edits * .4), round(T.edits * 2.5) + 1].map((v, i) => ({ ok: !i, v })));
+  add('quiz', C.navy, C.paper, 0, 2, `<div class="in"><div class="k u" style="--d:.1s">Quick quiz</div><h2 class="h2 u g1" style="--d:.2s">${pics ? 'Which one did you edit the most?' : 'How many edits did you make this year?'}</h2>
+    <div class="pics g2">${options.map((o, i) => `<button class="pic p ${o.d ? '' : 'text'}" data-ok="${o.ok}" style="--d:${.4 + i * .12}s">${o.d ? `${pic(o.d)}<span><b>${esc(o.d.name)}</b><em hidden>${some(o.d.edits, 'edit')}</em></span>` : n(o.v)}</button>`).join('')}</div>
+    <p class="h3 g2" id="said" style="min-height:7cqw" aria-live="polite">Tap your answer.</p></div>`, { cls: 'blueprint', wait: true, enter(el) {
+      const all = $$('.pic', el), said = $('#said', el); let done = false; said.textContent = 'Tap your answer.';
+      all.forEach(b => { b.classList.remove('yes', 'no'); $('em', b) && ($('em', b).hidden = true);
+        b.onclick = () => { if (done) return; done = true; const ok = b.dataset.ok === 'true'; all.forEach(x => { x.classList.add(x.dataset.ok === 'true' ? 'yes' : 'no'); $('em', x) && ($('em', x).hidden = false); }); said.textContent = ok ? 'Correct. You know your own work.' : 'Not that one. The answer is in yellow.'; ok && Music.good(); Player.later(2600); }; });
+    } });
+}
+
+if (best) add('docs', C.sky, C.ink, 9000, 3, `<div class="in"><div class="k u" style="--d:.1s">Your top document</div><h2 class="h2 u g1" style="--d:.2s">${esc(best.name)}</h2>
+  <div class="p fill g2" style="--d:.4s;display:grid;place-items:center;max-height:62cqw">${best.image ? `<img src="${esc(best.image)}" alt="" style="width:100%;height:100%;object-fit:contain">` : `<div style="width:50cqw">${art.cube(C.navy)}</div>`}</div>
+  <p class="h3 u" style="--d:.8s">${some(best.edits, 'edit')} over ${some(best.days, 'day')}.</p>
+  <div class="list g3">${D.docs.slice(1, 5).map((d, i) => `<div class="row s" style="--d:${1.1 + i * .13}s"><i>${i + 2}</i><div class="th" style="background:${C.paper}">${pic(d)}</div><div><b>${esc(d.name)}</b><span class="m">${some(d.edits, 'edit')}</span></div></div>`).join('')}</div></div>`, { hit: true });
+
+{
+  const small = T.minutes < 120, v = small ? T.minutes : T.hours;
+  const like = T.hours >= 48 ? `That is ${(T.hours / 24).toFixed(1).replace('.0', '')} full days with no sleep.` : T.hours >= 8 ? `That is about ${some(Math.round(T.hours / 8), 'full workday')}.` : 'Every machine starts somewhere.';
+  add('hours', C.red, C.ink, 8000, 3, `${deco('washer', 34, 52, 88, '#FF7F67', 1, 18)}${deco('gear', 66, 8, 40, C.ink)}
+    <div class="in"><div class="k u" style="--d:.1s">Hands on the model</div><div class="fill"></div><p class="h2 u" style="--d:.2s">You spent</p><div class="big u g1" style="--d:.3s;font-size:${fit(n(v), 46)}cqw">${count(v)}</div><p class="h2 u g1" style="--d:.5s">${small ? 'minutes' : 'hours'} designing.</p><div class="fill"></div>
+    <p class="h3 u" style="--d:1.4s">${like}</p><p class="m u g2" style="--d:1.8s">Estimated from the time between edits. Breaks longer than 15 minutes are left out.</p></div>`, { hit: true });
+}
+
+add('edits', C.steel, C.ink, 9000, 3, `<div class="in"><div class="k u" style="--d:.1s">The year, extruded</div><h2 class="h1 u g1" style="--d:.2s">You made ${count(T.edits)} edits.</h2>
+  <p class="h3 u g2" style="--d:.8s">${n(T.features)} of them added a new feature.</p><svg id="iso" class="fill g2" viewBox="0 0 400 415" style="width:100%;overflow:visible"></svg>
+  <p class="m u" style="--d:1.6s">Edits per month. Busiest: ${MONTH[D.months.indexOf(Math.max(...D.months))]}, with ${n(Math.max(...D.months))}.</p></div>`, { enter(el) {
+    const max = Math.max(...D.months, 1), svg = $('#iso', el), t0 = performance.now(), busy = D.months.indexOf(max);
+    return now => { const out = []; for (let i = 0; i < 12; i++) { const k = calm ? 1 : 1 - (1 - Math.min(1, Math.max(0, (now - t0 - 500 - i * 90) / 900))) ** 3, h = 5 + D.months[i] / max * 72 * k;
+      const x = 50 + i % 4 * 100, y = 84 + (i >> 2) * 142, a = 42, b = 21, c = i === busy ? [C.red, '#D9432A', '#B23420'] : [C.white, '#5B84F5', C.blue];
+      out.push(`<path d="M${x} ${y - h}l${a} ${b}-${a} ${b}-${a}-${b}z" fill="${c[0]}"/><path d="M${x - a} ${y + b - h}l${a} ${b}v${h}l-${a}-${b}z" fill="${c[1]}"/><path d="M${x + a} ${y + b - h}l-${a} ${b}v${h}l${a}-${b}z" fill="${c[2]}"/><text x="${x}" y="${y + b - h + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="${C.ink}">${MONTH[i].slice(0, 3)}</text>`); }
+      svg.innerHTML = out.join(''); return now - t0 < 2800; };
+  } });
+
+if (D.signature) {
+  const f = D.signature, rest = D.features.filter(x => x.name !== f.name).slice(0, 5);
+  add('tease', C.ink, C.paper, 4200, 2, `${deco('gear', 8, 26, 84, '#262D39')}<div class="in mid" style="text-align:center"><p class="h2 u" style="--d:.1s">Everybody sketches and extrudes.</p><p class="h2 u g3" style="--d:1.3s;color:${C.yellow}">This feature was your signature.</p></div>`);
+  const line = { Fillet: 'No sharp corner was safe.', Chamfer: 'You like an edge with an edge.', Mirror: 'Why model it twice?', Hole: 'Everything needs a bolt somewhere.', Shell: 'Lighter is better.', Revolve: 'You had a good turn.', 'Circular pattern': 'Around and around.', 'Linear pattern': 'One of these, times many.', Loft: 'Smooth work.', Sweep: 'You followed the path.', Boolean: 'Add it, subtract it, move on.' }[f.name] || 'You kept reaching for it.';
+  add('signature', C.yellow, C.ink, 9000, 4, `<div class="in"><div class="k u" style="--d:.1s">Your signature feature</div><div class="big p g2" style="--d:.2s;font-size:${Math.min(30, 118 / Math.max(...f.name.split(' ').map(w => w.length)))}cqw">${f.name.split(' ').map(esc).join('<br>')}</div>
+    <p class="h3 u g2" style="--d:.6s">Used ${some(f.count, 'time')}. ${line}</p><div class="fill" style="display:grid;place-items:center"><canvas id="demo" width="620" height="620" style="height:100%;max-height:58cqw;aspect-ratio:1"></canvas></div>
+    <div class="k u" style="--d:1.2s;margin-bottom:2.6cqw">The rest of your toolbar</div>${bars(rest, 1.3)}</div>`, { hit: true, enter(el) {
+      const cv = $('#demo', el), t0 = performance.now(), soft = { Fillet: true, Chamfer: true }[f.name], bore = profile.disc(.3);
+      return now => { const t = (now - t0) / 1000, k = calm ? 1 : (1 - Math.cos(Math.max(0, t - .6) * 1.4)) / 2, view = { yaw: calm ? .6 : .6 + t * .35, pitch: .9, color: C.blue };
+        if (soft) solid(cv, { ...view, outline: profile.block(.02 + k * .5, f.name === 'Fillet'), holes: [bore], h: .7 });
+        else if (f.name === 'Circular pattern' || f.name === 'Hole') solid(cv, { ...view, outline: profile.disc(1), holes: [profile.disc(.2), ...ring(8, a => profile.disc(.02 + .13 * k, .64 * Math.cos(a), .64 * Math.sin(a), 20))], h: .35 });
+        else solid(cv, { ...view, outline: profile.gear(12), holes: [bore], h: .15 + .6 * k }); };
+    } });
+}
+
+if (D.mates.length && T.mates >= 5) add('mates', C.green, C.ink, 7500, 3, `${deco('nut', 62, 3, 48, '#4FD1AA')}<div class="in"><div class="k u" style="--d:.1s">Some assembly required</div><h2 class="h1 u g1" style="--d:.2s;max-width:74cqw">You placed ${count(T.mates)} mates.</h2>
+  <div class="fill"></div>${bars(D.mates)}<div class="fill"></div><p class="h3 u" style="--d:1.6s">${D.mates[0].name === 'Fastened' ? 'Mostly Fastened. Some things should just stay put.' : `Mostly ${esc(D.mates[0].name)}. You like parts that move.`}</p></div>`);
+
+{
+  const max = Math.max(...D.hours, 1), busy = D.weekdays.indexOf(Math.max(...D.weekdays)), h = D.peak;
+  const kind = h < 5 ? 'after midnight' : h < 9 ? 'before 9 AM' : h < 12 ? 'in the morning' : h < 17 ? 'in the afternoon' : h < 21 ? 'in the evening' : 'late at night';
+  const ticks = D.hours.map((v, i) => { const a = i / 24 * 360, l = 2 + v / max * 23; return `<rect class="p" style="--d:${(.5 + i * .035).toFixed(2)}s" x="48.3" y="${28 - l}" width="3.4" height="${l}" rx="1" fill="${i === h ? C.yellow : C.sky}" transform="rotate(${a} 50 50)"/>`; }).join('');
+  add('clock', C.navy, C.paper, 8000, 2, `<div class="in"><div class="k u" style="--d:.1s">Your CAD clock</div><h2 class="h1 u g1" style="--d:.2s">You mostly design ${kind}.</h2>
+    <svg class="fill g2" viewBox="0 0 100 100" style="width:100%"><circle cx="50" cy="50" r="21" fill="none" stroke="#fff5" stroke-width=".4"/>${ticks}<text x="50" y="51" text-anchor="middle" fill="${C.yellow}" style="font:900 8px var(--sans)">${hour(h)}</text><text x="50" y="57" text-anchor="middle" fill="${C.paper}" style="font:500 3.2px var(--mono)">busiest hour</text></svg>
+    <p class="h3 u" style="--d:1.6s">${DAY[busy]} is your biggest CAD day of the week.</p></div>`, { cls: 'blueprint' });
+}
+
+if (D.biggest) { const b = D.biggest, l = D.longest; add('bigday', '#FF9F1C', C.ink, 8000, 3, `${deco('washer', 64, 66, 52, '#FFBC5E')}<div class="in"><div class="k u" style="--d:.1s">Your biggest day</div><h2 class="h1 u g1" style="--d:.2s">${DAY[date(b.date).getDay()]}, ${nice(b.date)}.</h2>
+  <div class="tiles g3">${[[C.ink, C.yellow, count(b.edits), 'edits'], [C.white, C.ink, b.minutes < 90 ? n(b.minutes) : (b.minutes / 60).toFixed(1), b.minutes < 90 ? 'minutes in Onshape' : 'hours in Onshape'], [C.white, C.ink, n(b.docs), b.docs === 1 ? 'document open' : 'documents open'], [C.ink, C.yellow, n(b.edits / Math.max(1, b.minutes) * 60), 'edits an hour']].map(([bg, fg, v, w], i) => `<div class="tile p" style="--d:${.6 + i * .13}s;background:${bg};color:${fg}"><b>${v}</b><span>${w}</span></div>`).join('')}</div>
+  <div class="fill"></div>${l ? `<p class="h3 u" style="--d:1.5s;max-width:78cqw">Longest sitting: ${span(l.minutes)} without a real break, on ${nice(l.date)}.</p>` : ''}</div>`); }
+
+if (D.crew.people) add('crew', C.blue, C.white, 7500, 3, `<div class="in"><div class="k u" style="--d:.1s">Better together</div><h2 class="h1 u g1" style="--d:.2s">You built alongside ${some(D.crew.people, 'other person', 'other people')}.</h2>
+  <div class="crew g3">${Array.from({ length: Math.min(35, D.crew.people + 1) }, (_, i) => `<span class="p" style="--d:${.6 + i * .06}s">${art.nut(i ? [C.white, C.sky, '#9DB8FF'][i % 3] : C.yellow)}</span>`).join('')}</div><p class="m u g2" style="--d:1.2s">The yellow one is you.</p><div class="fill"></div>
+  <p class="h3 u" style="--d:1.6s">${n(D.crew.edits)} of your edits were in ${some(D.crew.docs, 'document')} that other people worked on too.</p></div>`);
+
+{
+  const all = [[R.undo, 'undos', R.redo ? `And ${some(R.redo, 'redo')}. Changed your mind back.` : 'Ctrl+Z, we salute you.'], [R.hidden, 'hides', `And ${some(R.shown, 'show')}. Where did that part go?`], [R.drags, 'drags', 'Just checking how it moves.'], [R.deleted, 'deletes', 'Gone, but in the history.'],
+    [R.renamed, 'renames', 'Future you says thanks.'], [R.untitled, `new ${R.untitled === 1 ? 'document' : 'documents'} still called "Untitled document"`, 'You know which one it is.'], [R.imports, 'files imported', 'Standing on other shoulders.'], [R.painted, 'color changes', 'It has to look fast.'], [R.api, 'edits made by a script', 'Not counted in your totals.'], [R.copies, 'copies still named "Copy"', 'Copy of a copy.']].filter(x => x[0] > 0).slice(0, 6);
+  const paint = [[C.ink, C.yellow], [C.white, C.ink], [C.red, C.ink], [C.yellow, C.ink], [C.green, C.ink], [C.blue, C.white]];
+  if (all.length > 1) add('receipts', C.paper, C.ink, 10000, 3, `<div class="in"><div class="k u" style="--d:.1s">Inspection report</div><h2 class="h2 u g1" style="--d:.2s">We measured the small stuff too.</h2><div class="tiles fill g3" style="grid-auto-rows:1fr">${all.map(([v, w, q], i) => `<div class="tile p" style="--d:${.4 + i * .16}s;background:${paint[i][0]};color:${paint[i][1]}"><b>${count(v)}</b><span>${w}</span><small>${q}</small></div>`).join('')}</div></div>`);
+}
+
+{ const g = D.docs.filter(d => d.image).slice(0, 9), tint = [C.sky, C.yellow, C.steel, C.white, '#FFB3A3', C.sky, C.yellow, C.white, '#8FE0C6'];
+  if (g.length >= 4) add('parts', C.ink, C.paper, 8000, 3, `<div class="in"><div class="k u" style="--d:.1s">The parts bin</div><h2 class="h1 u g1" style="--d:.2s">Look what you made.</h2><div class="bin g3">${g.map((d, i) => `<div class="p" style="--d:${.4 + i * .12}s;background:${tint[i]};color:${C.ink}">${pic(d)}<span>${esc(d.name)}</span></div>`).join('')}</div><div class="fill"></div><p class="h3 u" style="--d:1.8s">${T.docs > g.length ? `And ${some(T.docs - g.length, 'more document')} where those came from.` : 'All of it yours.'}</p></div>`); }
+
+const W = D.persona;
+add('almost', C.red, C.ink, 3800, 2, `${deco('gear', -24, 58, 90, '#FF7F67')}${deco('cube', 60, 4, 46, C.yellow)}<div class="in mid"><p class="h2 u" style="--d:.1s">One last thing.</p><p class="h1 u g2" style="--d:1s">Every engineer has a type.</p></div>`);
+add('persona', C.navy, C.paper, 11000, 4, `${deco('gear', 52, -8, 72, '#1D4488')}<div class="in"><div class="k u" style="--d:.1s">Your CAD personality</div><h2 class="h1 p g1" style="--d:.3s;font-size:14cqw;color:${C.yellow}">${esc(W.name)}</h2><p class="h3 u g2" style="--d:.7s">${esc(W.tagline)}</p>
+  <div class="code g3">${W.code.map((c, i) => `<div class="p" style="--d:${1 + i * .13}s"><b>${c.letter}</b><small>${c.word}</small></div>`).join('')}</div><p class="b u g3" style="--d:1.6s">${esc(W.desc)}</p><div class="fill"></div>
+  ${W.traits.map((t, i) => `<div class="trait u" style="--d:${1.9 + i * .1}s;--v:${Math.round(t.value * 100)}%"><span>${t.label}</span><i></i><span>${Math.round(t.value * 100)}%</span></div>`).join('')}</div>`, { cls: 'blueprint', hit: true });
+
+add('card', C.ink, C.white, 0, 1, `<div class="in"><img id="card" class="p" style="--d:.1s" alt="Summary card of your Onshape year"><div class="dots" id="dots"></div><div class="acts"><button id="save">Save image</button><button id="share">Share</button><button id="again">Replay</button></div>
+  <p class="fine">${D.unfinished ? `${some(D.unfinished, 'busy document')} did not fit in the call budget, so your real totals are higher. ` : ''}${D.through ? `Counted through ${nice(D.through)}. ` : ''}A fan project. Not affiliated with Onshape, PTC or Spotify.</p></div>`, { enter: el => Card.open(el) });
+
+/* ---------- the picture you can save ---------- */
+const Card = (() => {
+  const looks = [[C.yellow, C.ink, C.blue, C.white], [C.blue, C.white, C.yellow, C.ink], [C.navy, C.paper, C.red, C.ink], [C.paper, C.ink, C.ink, C.yellow]];
+  let look = 0, blob = null, url = null;
+  async function paint(el) {
+    const [bg, fg, box, on] = looks[look], cv = Object.assign(document.createElement('canvas'), { width: 1080, height: 1920 }), g = cv.getContext('2d');
+    await Promise.all([document.fonts.load('900 90px Archivo'), document.fonts.load('700 28px "IBM Plex Mono"')]).catch(() => {});
+    const text = (s, x, y, size, { color = fg, mono = false, max = 920, min = 24 } = {}) => { s = String(s); const f = () => g.font = mono ? `700 ${size}px "IBM Plex Mono",monospace` : `900 ${size}px Archivo,Arial,sans-serif`; f(); while (size > min && g.measureText(s).width > max) { size -= 2; f(); } while (s.length > 2 && g.measureText(s).width > max) s = s.slice(0, -2).trimEnd() + '…'; g.fillStyle = color; g.fillText(s, x, y); };
+    const card = (x, y, w, h, c) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, 40); g.fill(); };
+    g.fillStyle = bg; g.fillRect(0, 0, 1080, 1920);
+    text(`ONSHAPE WRAPPED ${Y}`, 80, 125, 30, { mono: true }); text(D.name ? `${D.name}'s year` : 'My year', 80, 235, 100, { max: 900 }); text('in CAD', 80, 335, 100);
+    card(70, 395, 940, 290, box); text('MY CAD PERSONALITY', 120, 465, 26, { color: on, mono: true }); text(W.name, 120, 570, 100, { color: on, max: 840 }); text(W.code.map(c => c.word).join(' / '), 120, 635, 32, { color: on, mono: true, max: 840 });
+    if (best) { card(70, 725, 940, 420, bg === C.paper ? C.sky : C.paper); text('TOP DOCUMENT', 120, 795, 26, { color: C.ink, mono: true }); text(best.name, 120, 1100, 52, { color: C.ink, max: 840 });
+      if (best.image) { const i = new Image(); i.src = best.image; try { await i.decode(); const k = Math.min(780 / i.width, 250 / i.height); g.drawImage(i, 540 - i.width * k / 2, 925 - i.height * k / 2, i.width * k, i.height * k); } catch {} } }
+    const stats = [[T.hours ? n(T.hours) : n(T.minutes), T.hours ? 'HOURS' : 'MINUTES'], [n(T.edits), 'EDITS'], [n(T.features), 'FEATURES'], [n(T.activeDays), 'DAYS OF CAD']];
+    stats.forEach(([v, l], i) => { const x = 80 + i % 2 * 480, y = 1290 + (i >> 1) * 200; text(v, x, y, 110, { max: 430 }); text(l, x, y + 48, 28, { mono: true }); });
+    if (D.signature) { text('SIGNATURE FEATURE', 80, 1655, 26, { mono: true }); text(D.signature.name, 80, 1730, 70); }
+    g.globalAlpha = .3; g.fillStyle = fg; g.fillRect(80, 1790, 920, 3); g.globalAlpha = 1; text('github.com/parthkgupta11-hue/onshape-wrapped', 80, 1850, 26, { mono: true });
+    blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (url) URL.revokeObjectURL(url); $('#card', el).src = url = URL.createObjectURL(blob);
+  }
+  const save = () => { if (blob) Object.assign(document.createElement('a'), { href: url, download: `onshape-wrapped-${Y}.png` }).click(); };
+  return { open(el) {
+    $('#dots', el).innerHTML = looks.map((l, i) => `<button style="background:${l[0]}" class="${i === look ? 'on' : ''}" aria-label="Color ${i + 1}"></button>`).join('');
+    $$('#dots button', el).forEach((b, i, all) => b.onclick = () => { look = i; all.forEach(x => x.classList.toggle('on', x === b)); paint(el); });
+    $('#save', el).onclick = save; $('#again', el).onclick = () => Player.show(1);
+    $('#share', el).onclick = async () => { const files = [new File([blob], `onshape-wrapped-${Y}.png`, { type: 'image/png' })]; if (navigator.canShare?.({ files })) navigator.share({ files }).catch(() => {}); else save(); };
+    paint(el);
+  } };
+})();
+
+/* ---------- player ---------- */
+const Player = (() => {
+  const stage = $('#stage'); let at = 0, spent = 0, last = 0, started = false, paused = false, held = false, due = 0, frame = null, down = null, timer;
+  $('#slides').innerHTML = S.map(s => `<section class="${s.cls || ''}" style="background-color:${s.bg};color:${s.fg}">${s.html}</section>`).join('');
+  $('#bars').innerHTML = '<span><i></i></span>'.repeat(S.length);
+  const views = $$('#slides > section'), fills = $$('#bars i');
+  const still = () => paused || held;
+  function show(i) {
+    at = Math.max(0, Math.min(S.length - 1, i)); const s = S[at], el = views[at]; spent = 0; due = 0;
+    views.forEach(v => v.classList.remove('on')); void el.offsetWidth; el.classList.add('on');
+    views.forEach((v, j) => v.inert = j !== at);
+    $('#bars').style.color = $('#top').style.color = s.fg; $('#bars').hidden = $('#top').hidden = false; $('#bars').style.visibility = $('#top').style.visibility = at ? 'visible' : 'hidden';
+    $('#glow').style.background = s.bg; fills.forEach((f, j) => f.style.width = j < at ? '100%' : '0');
+    const f = s.enter?.(el); frame = typeof f === 'function' ? f : null;
+    $$('[data-w]', el).forEach(b => { b.style.width = 0; requestAnimationFrame(() => requestAnimationFrame(() => b.style.width = b.dataset.w + '%')); });
+    if (!calm) $$('[data-n]', el).forEach(c => { const to = +c.dataset.n, t0 = performance.now() + 300; (function run(now) { const k = Math.min(1, Math.max(0, (now - t0) / 1200)); c.textContent = n(to * (1 - (1 - k) ** 4)); if (k < 1) requestAnimationFrame(run); })(t0); });
+    if (started) { Music.level(s.level); s.hit && Music.hit(); }
+  }
+  function begin() { if (started) return; started = true; Music.start(); show(1); }
+  const next = () => started ? at < S.length - 1 && show(at + 1) : begin(), back = () => started && show(Math.max(1, at - 1));
+  const sync = () => { stage.classList.toggle('held', still()); Music.hush(still() || document.hidden); };
+  function pause() { paused = !paused; $('#pause path').setAttribute('d', paused ? 'M6 3v18l15-9z' : 'M6 4h4v16H6zM14 4h4v16h-4z'); $('#pause').setAttribute('aria-label', paused ? 'Play' : 'Pause'); sync(); }
+  function sound() { $('#sound').style.opacity = Music.toggle() ? .4 : 1; }
+  (function loop(now) { requestAnimationFrame(loop); const dt = Math.min(100, now - last || 0); last = now; if (still()) return; if (frame && frame(now) === false) frame = null; if (!started) return;
+    if (due) { if ((due -= dt) <= 0) { due = 0; next(); } return; } const s = S[at]; if (!s.time) return; spent += dt; fills[at].style.width = Math.min(100, spent / s.time * 100) + '%'; if (spent >= s.time) next(); })(0);
+  // Tap the left third to go back, anywhere else to go on, and press and hold to pause.
+  stage.addEventListener('pointerdown', e => { down = null; if (!started || e.target.closest('button')) return; down = e.clientX; timer = setTimeout(() => { held = true; sync(); }, 260); });
+  stage.addEventListener('pointerup', () => { clearTimeout(timer); const x = down; down = null; if (held) { held = false; return sync(); } if (x === null) return; const r = stage.getBoundingClientRect(); x - r.left < r.width * .3 ? back() : next(); });
+  ['pointerleave', 'pointercancel'].forEach(t => stage.addEventListener(t, () => { clearTimeout(timer); down = null; if (held) { held = false; sync(); } }));
+  addEventListener('keydown', e => { if (e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return; const f = { ArrowRight: next, ' ': next, Enter: next, ArrowLeft: back, p: pause, m: sound }[e.key]; if (f) { e.preventDefault(); f(); } });
+  document.addEventListener('visibilitychange', sync);
+  $('#go').onclick = begin; $('#next').onclick = next; $('#back').onclick = back; $('#pause').onclick = pause; $('#sound').onclick = sound; if (Music.muted) $('#sound').style.opacity = .4;
+  // ?slide=5 opens on a slide and stays there; handy for screenshots.
+  if (query.has('slide')) { started = true; const i = S.findIndex(s => s.id === query.get('slide')); S.forEach(s => s.time = 0); show(i < 0 ? +query.get('slide') || 0 : i); } else show(0);
+  return { show, later: ms => due = ms, ids: S.map(s => s.id) };
+})();
+</script>
+</body>
+</html>

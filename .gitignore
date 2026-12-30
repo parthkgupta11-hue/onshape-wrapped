@@ -1,0 +1,6 @@
+node_modules/
+# Pages made by the tool hold your own document names and pictures.
+onshape-wrapped-*.html
+*.png
+!docs/preview.png
+.env

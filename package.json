@@ -1,0 +1,11 @@
+{
+  "name": "onshape-wrapped",
+  "version": "1.0.0",
+  "description": "Your year in Onshape, as a page you can tap through.",
+  "type": "module",
+  "bin": { "onshape-wrapped": "bin/onshape-wrapped.mjs" },
+  "files": ["bin", "src"],
+  "scripts": { "demo": "node bin/onshape-wrapped.mjs --demo", "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
